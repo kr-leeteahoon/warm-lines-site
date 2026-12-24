@@ -4,12 +4,17 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>무료 색칠 도안 · Free coloring pages — Warm Lines Kids</title>
-  <meta name="description" content="Warm Lines Kids 컬러링북에서 고른 색칠 도안을 A4 PDF로 내려받아 집에서 인쇄하세요. Free printable coloring pages from the Warm Lines Kids books.">
+  <meta name="description" content="Warm Lines Kids 색칠 도안을 A4 PDF로 내려받아 집에서 인쇄하세요. Free printable coloring pages from Warm Lines Kids.">
   <link rel="stylesheet" href="style.css">
   <style>
     .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
     .grid a { display: block; text-align: center; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 0.92em; }
     .grid img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
+    .grid b { display: block; font-size: 1.5em; }
+    .grid a:target { outline: 4px solid #FF7E5F; outline-offset: 4px; border-radius: 12px; }
+    .find { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
+    .find input { width: 6em; font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; }
+    .find button { font: inherit; font-weight: 600; padding: 8px 18px; border: 0; border-radius: 12px; background: #2B2B2B; color: #fff; }
   </style>
 </head>
 <body>
@@ -23,6 +28,27 @@
   </section>
 
   <section class="card">
+    <h2>영상 속 도안, 번호로 찾기</h2>
+    <form class="find" id="find">
+      <label for="no">도안 번호 / Page no.</label>
+      <input id="no" type="number" min="1" inputmode="numeric" required>
+      <button>찾기</button>
+      <span id="find-msg" role="status"></span>
+    </form>
+    <div class="grid">
+      <!-- pages:start (warm-lines youtube/pages/publish.py가 채운다) -->
+      <a id="6" href="free/006-otter.pdf"><img src="free/006-otter.png" alt="6번 스케이트 타는 수달 색칠 도안" width="360" height="509" loading="lazy"><b>6번</b>스케이트 타는 수달</a>
+      <a id="5" href="free/005-elephant.pdf"><img src="free/005-elephant.png" alt="5번 거품 목욕 코끼리 색칠 도안" width="360" height="509" loading="lazy"><b>5번</b>거품 목욕 코끼리</a>
+      <a id="4" href="free/004-lamb.pdf"><img src="free/004-lamb.png" alt="4번 새해 아침 아기 양 색칠 도안" width="360" height="509" loading="lazy"><b>4번</b>새해 아침 아기 양</a>
+      <a id="3" href="free/003-panda.pdf"><img src="free/003-panda.png" alt="3번 눈사람 만드는 판다 색칠 도안" width="360" height="509" loading="lazy"><b>3번</b>눈사람 만드는 판다</a>
+      <a id="2" href="free/002-hamster.pdf"><img src="free/002-hamster.png" alt="2번 딸기 네 개 햄스터 색칠 도안" width="360" height="509" loading="lazy"><b>2번</b>딸기 네 개 햄스터</a>
+      <a id="1" href="free/001-penguin.pdf"><img src="free/001-penguin.png" alt="1번 목도리 펭귄 색칠 도안" width="360" height="509" loading="lazy"><b>1번</b>목도리 펭귄</a>
+      <!-- pages:end -->
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>컬러링북 맛보기</h2>
     <div class="grid">
       <a href="free/capybara-hot-bath.pdf"><img src="free/capybara-hot-bath.png" alt="귤 목욕하는 카피바라 색칠 도안" width="360" height="510">카피바라 귤 목욕</a>
       <a href="free/dachshund-dog-bed.pdf"><img src="free/dachshund-dog-bed.png" alt="방석에 누운 닥스훈트 색칠 도안" width="360" height="510">닥스훈트 낮잠</a>
@@ -34,7 +60,7 @@
 
   <section class="card">
     <h2>더 많은 도안</h2>
-    <p>도안은 모두 Warm Lines Kids 컬러링북에 들어 있어요. 한 권에 50장, 한쪽 면에만 인쇄돼 있어요.</p>
+    <p>맛보기 도안은 Warm Lines Kids 컬러링북에 들어 있어요. 한 권에 50장, 한쪽 면에만 인쇄돼 있어요.</p>
     <p>
       <a href="https://www.amazon.com/dp/B0HVX3RSS9">Cozy Capybara and Axolotl Friends</a> (Vol.1)<br>
       <a href="https://www.amazon.com/dp/B0HW9Q399D">Wiener Dog Days</a> (Vol.2)<br>
@@ -55,5 +81,13 @@
   <footer><p>© Warm Lines</p></footer>
 
 </main>
+<script>
+  document.getElementById('find').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var n = String(Number(document.getElementById('no').value)), hit = document.getElementById(n);
+    document.getElementById('find-msg').textContent = hit ? '' : n + '번 도안은 아직 없어요.';
+    if (hit) { location.hash = n; hit.scrollIntoView({ block: 'center' }); }
+  });
+</script>
 </body>
 </html>
