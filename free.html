@@ -7,11 +7,13 @@
   <meta name="description" content="Warm Lines Kids 색칠 도안을 A4 PDF로 내려받아 집에서 인쇄하세요. Free printable coloring pages from Warm Lines Kids.">
   <link rel="stylesheet" href="style.css">
   <style>
-    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 14px; }
-    .grid a { display: block; text-align: center; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 0.92em; }
-    .grid img { width: 100%; height: auto; border: 1px solid var(--line); border-radius: 12px; background: #fff; }
-    .grid b { display: block; font-size: 1.5em; }
-    .grid a:target { outline: 4px solid #FF7E5F; outline-offset: 4px; border-radius: 12px; }
+    /* 한 장 = 테두리 상자 하나. 제목은 위, 그림은 아래(img의 order). */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(max(135px, 28%), 1fr)); gap: 20px 16px; }
+    .grid a { display: flex; flex-direction: column; padding: 12px; border: 2px solid #E8CDB2; border-radius: 18px; background: #FFF3E4; text-align: center; text-decoration: none; color: var(--ink); font-weight: 600; line-height: 1.4; scroll-margin-top: 16px; }
+    .grid img { order: 1; width: 100%; height: auto; margin-top: auto; border-radius: 10px; background: #fff; }
+    .grid a::after /* 제목과 그림 사이 */ { content: ""; height: 10px; }
+    .grid b { font-size: 1.5em; line-height: 1.2; }
+    .grid a:target { border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent); }
     .find { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-bottom: 18px; }
     .find input { width: 6em; font: inherit; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; }
     .find button { font: inherit; font-weight: 600; padding: 8px 18px; border: 0; border-radius: 12px; background: #2B2B2B; color: #fff; }
